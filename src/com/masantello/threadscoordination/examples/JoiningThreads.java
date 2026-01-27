@@ -10,7 +10,7 @@ public class JoiningThreads {
 	public static void main(String[] args) throws InterruptedException {
 		
 		//What if the inputNumber is colossal? It's possible since these numbers can come from a file or an user's input
-		List<Long> inputNumbers = Arrays.asList(1000000L, 3425L, 35465L, 543234L, 23L, 777L);
+		List<Long> inputNumbers = Arrays.asList(1000000L, 3425L, 35465L, 123L, 23L, 777L);
 		
 		List<FactorialThread> threads = new ArrayList<>();
 		
@@ -19,6 +19,7 @@ public class JoiningThreads {
 		}
 		
 		for (Thread thread : threads) {
+			thread.setDaemon(true);
 			thread.start();
 		}
 		
@@ -28,7 +29,7 @@ public class JoiningThreads {
 			//Defensive programming
 			//Take care of all edge scenarios --> passing a time's limit as an argument 
 			//How long we are willing to wait for each of the worker threads 
-			thread.join(2000);
+			thread.join(2000); //It's always a good practice to add a tolerance as an argument of join() method
 		}
 		
 		for (int i = 0; i < inputNumbers.size(); i++) {
