@@ -1,4 +1,4 @@
-package com.masantello.threadstermination.examples;
+package com.masantello.threadscoordination.examples;
 
 import java.math.BigInteger;
 
@@ -8,7 +8,6 @@ public class ThreadsTermination_ExampleLongCalculations {
 		Thread thread = new Thread(new LongComputationTask(new BigInteger("2000000000"), new BigInteger("10000000000")));
 
 		thread.setDaemon(true);
-		thread.sleep(50);
 		thread.start();
 		thread.interrupt(); 
 	}
@@ -24,7 +23,7 @@ public class ThreadsTermination_ExampleLongCalculations {
 
 		@Override
 		public void run() {
-			System.out.println(base + "^" + power+ " = " + pow(base, power));
+			System.out.println(base + "^" + power + " = " + pow(base, power));
 		}
 		
 		private BigInteger pow(BigInteger base, BigInteger power) { 
