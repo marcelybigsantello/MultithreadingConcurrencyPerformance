@@ -7,7 +7,7 @@ import java.util.List;
 
 public class JoiningThreads {
 
-	public static void main(String[] args) {
+	public static void main(String[] args) throws InterruptedException {
 		
 		List<Long> inputNumbers = Arrays.asList(0L, 3425L, 35465L, 543234L, 23L, 777L);
 		
@@ -19,6 +19,12 @@ public class JoiningThreads {
 		
 		for (Thread thread : threads) {
 			thread.start();
+		}
+		
+		//Forcing the Main thread to wait until all the factorial threads are finished. 
+		//To prevent hardware resources' waste
+		for (Thread thread : threads) {
+			thread.join();
 		}
 		
 		for (int i = 0; i < inputNumbers.size(); i++) {
