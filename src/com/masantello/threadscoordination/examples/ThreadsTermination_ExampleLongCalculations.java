@@ -5,7 +5,7 @@ import java.math.BigInteger;
 public class ThreadsTermination_ExampleLongCalculations {
 
 	public static void main(String[] args) throws InterruptedException {
-		Thread thread = new Thread(new LongComputationTask(new BigInteger("2000000000"), new BigInteger("10000000000")));
+		Thread thread = new Thread(new LongComputationTask(new BigInteger("20000"), new BigInteger("1000000000")));
 
 		thread.setDaemon(true);
 		thread.start();
@@ -29,7 +29,11 @@ public class ThreadsTermination_ExampleLongCalculations {
 		private BigInteger pow(BigInteger base, BigInteger power) { 
 			BigInteger result = BigInteger.ONE;
 			
-			for(BigInteger i = BigInteger.ZERO ; i.compareTo(power) != 0; i = i.add(BigInteger.ONE)) {
+			for (BigInteger i = BigInteger.ZERO ; i.compareTo(power) != 0; i = i.add(BigInteger.ONE)) {
+				if (Thread.currentThread().isInterrupted()) {
+					System.out.println("Prematurely interrupted computation");
+					return BigInteger.ZERO;
+				}
 				result = result.multiply(base);
 			}
 			
